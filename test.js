@@ -56,12 +56,8 @@ test("invalid max-age", () => {
   const testMaxAges = [-123, -0.1, Infinity, NaN, "123", BigInt(12)];
 
   for (const maxAge of testMaxAges) {
-    let threw = false;
-    try {
+    assert.throws(() => {
       expectCt({ maxAge });
-    } catch {
-      threw = true;
-    }
-    assert(threw, `An error should be thrown for ${maxAge}`);
+    });
   }
 });
