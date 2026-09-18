@@ -1,7 +1,8 @@
-const assert = require("assert");
+const assert = require("node:assert");
+const test = require("node:test");
 const expectCt = require(".");
 
-function testWithValidArguments() {
+test("valid arguments", () => {
   const testCases = [
     // Default max-age
     [undefined, "max-age=0"],
@@ -49,9 +50,9 @@ function testWithValidArguments() {
     assert(fakeRes.headers["Expect-CT"], expected);
     assert(wasNextCalled, "next() should be called");
   }
-}
+});
 
-function testWithInvalidMaxAge() {
+test("invalid max-age", () => {
   const testMaxAges = [-123, -0.1, Infinity, NaN, "123", BigInt(12)];
 
   for (const maxAge of testMaxAges) {
@@ -63,7 +64,4 @@ function testWithInvalidMaxAge() {
     }
     assert(threw, `An error should be thrown for ${maxAge}`);
   }
-}
-
-testWithValidArguments();
-testWithInvalidMaxAge();
+});
